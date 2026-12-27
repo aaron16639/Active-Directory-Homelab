@@ -4,7 +4,7 @@ A Windows Server 2025 domain built in Hyper-V on an isolated network, where I pr
 
 ## Overview
 
-I built this lab over winter break 2026 to get hands-on practice beyond my help desk job. Each lab follows the same pattern: build it, prove it works with a test, then break or troubleshoot something and fix it. Every lab ends with a written recap.
+I built this lab to get hands-on practice beyond my help desk job. Each lab follows the same pattern: build it, prove it works with a test, then break or troubleshoot something and fix it. Every lab ends with a written recap.
 
 - **Host:** Windows 10 Pro PC, about 28 GB RAM, Hyper-V
 - **Server:** DC01, Windows Server 2025 Standard (Desktop Experience), Gen 2 VM, 2 vCPU, 4 GB RAM
