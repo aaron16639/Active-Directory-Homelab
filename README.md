@@ -35,6 +35,78 @@ LabNet is a Hyper-V internal switch, so the lab has no route to the internet or 
 | 4. Group-locked file share | An HR-Files share on DC01, with NTFS Modify for the HR-Files-Modify group only. A shadow copy of the drive. | The HR user opened and edited a file. The help desk user was denied. A deleted file came back from Previous Versions. |
 | 5. DHCP and DNS (in progress) | DHCP role installed and authorized, a scope that leaves server addresses out, and CLIENT01 switched to an automatic address. A reverse lookup zone with PTR records. | ipconfig /all showed the lease from DC01. nslookup returned names for both DC01 and CLIENT01 by IP. |
 
+## Screenshots
+
+### Group Policy
+
+The HR user policy linked to the HR OU:
+
+![HR user policy linked to the HR OU](screenshots/gpo/01-hr-user-policy-linked.png)
+
+The HR user is blocked from Control Panel:
+
+![Control Panel blocked for the HR user](screenshots/gpo/02-hr-user-control-panel-blocked.png)
+
+The sign-in notice on the HR workstation:
+
+![Sign-in notice on CLIENT01](screenshots/gpo/03-hr-sign-in-notice.png)
+
+gpresult shows the policy applied to the HR user:
+
+![gpresult with the HR policy applied](screenshots/gpo/04-gpresult-policy-applied.png)
+
+Security filtering limits the policy to the HR-Restricted group:
+
+![Security filtering set to HR-Restricted](screenshots/gpo/05-security-filtering.png)
+
+gpresult shows Denied (Security) while the user was outside the group:
+
+![gpresult with the policy denied by security filtering](screenshots/gpo/06-gpresult-denied-security.png)
+
+After adding the user back and restarting, the policy applies again:
+
+![gpresult with the policy applied after a restart](screenshots/gpo/07-gpresult-applied-after-restart.png)
+
+### Group-locked file share
+
+The HR-Files-Modify group with the HR user as its only member:
+
+![HR-Files-Modify group members](screenshots/fileshare/01-hr-files-modify-members.png)
+
+The HR user opens the share:
+
+![HR user opens the HR-Files share](screenshots/fileshare/02-hr-user-opens-share.png)
+
+The help desk user is denied:
+
+![Help desk user denied access to HR-Files](screenshots/fileshare/03-help-desk-denied.png)
+
+Previous Versions, used to recover a deleted file:
+
+![Previous Versions of HR-Files](screenshots/fileshare/04-previous-versions.png)
+
+### DHCP and DNS
+
+The LabNet Clients scope, 192.168.50.20 to .200:
+
+![DHCP address pool](screenshots/dhcp/01-dhcp-scope.png)
+
+CLIENT01 gets its address and DNS server from DC01:
+
+![ipconfig showing the DHCP lease](screenshots/dhcp/02-client-ipconfig-dhcp-lease.png)
+
+The BAD_ADDRESS lease caused by an address conflict:
+
+![DHCP leases with BAD_ADDRESS](screenshots/dhcp/03-leases-bad-address.png)
+
+Event ID 1056 named the cause of the missing PTR records:
+
+![Event 1056 from DHCP-Server](screenshots/dhcp/04-event-1056.png)
+
+After the fix, nslookup resolves CLIENT01 by IP:
+
+![nslookup returns CLIENT01 by IP](screenshots/dhcp/05-ptr-record-fixed.png)
+
 ## Troubleshooting
 
 - **Stale group membership:** a GPO didn't apply after I added a user to a group. gpresult showed the group missing from the sign-in, and a restart fixed it, since membership loads at sign-in.
