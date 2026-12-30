@@ -68,4 +68,6 @@ LabNet is a Hyper-V internal switch. It connects the VMs to each other and to th
 
 Labs 1 and 2 are based on the [AD basics lab](https://jakestechlabs.com/labs/ad-basics) from Jake's Tech Labs, which I moved from Azure to local Hyper-V.
 
+I built and tested everything hands-on in my own lab, using Claude as a guide and to help write these pages.
+
 No passwords or secrets are stored in this repo.
